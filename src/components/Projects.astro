@@ -1,0 +1,100 @@
+---
+const projects = [
+  {
+    tag: "Flashbots • Production",
+    title: "BuilderNet",
+    description: "Led design and implementation of secure Ethereum block building infrastructure using TEE technology, ensuring transaction privacy and MEV protection at scale.",
+    links: [
+      { text: "View Project", url: "https://buildernet.org/" },
+      { text: "GitHub", url: "https://github.com/flashbots/meta-evm" }
+    ]
+  },
+  {
+    tag: "Open Source • Research",
+    title: "SGXoMeter",
+    description: "Open-source modular benchmark framework for Intel SGX. Published at EuroSec 2021 and adopted by multiple research institutions for enclave performance analysis.",
+    links: [
+      { text: "View on GitHub", url: "https://github.com/MoeMahhouk/SGXoMeter" }
+    ]
+  },
+  {
+    tag: "Infrastructure • Security",
+    title: "Gramine Sealing Key Provider",
+    description: "Implemented crash-tolerant sealing key provider service for confidential VMs, enabling secure key management and data persistence across TEE restarts.",
+    links: [
+      { text: "View on GitHub", url: "https://github.com/MoeMahhouk/gramine-sealing-key-provider" }
+    ]
+  }
+];
+---
+
+<section id="projects" class="projects">
+  <div class="container">
+    <h2>Featured Projects</h2>
+    <div class="projects-grid">
+      {projects.map((project) => (
+        <article class="project-card">
+          <span class="project-tag">{project.tag}</span>
+          <h3>{project.title}</h3>
+          <p>{project.description}</p>
+          <div class="project-links">
+            {project.links.map((link) => (
+              <a href={link.url} target="_blank" rel="noopener">{link.text}</a>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects-grid {
+    display: grid;
+    gap: var(--space-lg);
+  }
+  
+  .project-card {
+    padding: var(--space-lg);
+    border-left: 3px solid var(--color-accent);
+    background: var(--color-surface);
+    border-radius: 4px;
+  }
+  
+  .project-tag {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-xs);
+    display: block;
+  }
+  
+  .project-card h3 {
+    font-size: 1.5rem;
+    margin: var(--space-sm) 0;
+  }
+  
+  .project-card p {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-md);
+  }
+  
+  .project-links {
+    display: flex;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+  }
+  
+  .project-links a {
+    font-size: 0.875rem;
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+  }
+  
+  .project-links a:hover {
+    border-color: var(--color-accent);
+    text-decoration: none;
+  }
+</style>

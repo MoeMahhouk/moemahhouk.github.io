@@ -1,0 +1,76 @@
+---
+const contacts = [
+  { type: "email", text: "moe-mahhouk@outlook.com", href: "mailto:moe-mahhouk@outlook.com" },
+  { type: "phone", text: "+49 178 1722756", href: "tel:+491781722756" },
+  { type: "linkedin", text: "LinkedIn", href: "https://linkedin.com/in/moemahhouk" },
+  { type: "github", text: "GitHub", href: "https://github.com/moemahhouk" }
+];
+---
+
+<section id="contact" class="contact">
+  <div class="container">
+    <h2>Let's Build Secure Systems Together</h2>
+    <p class="contact-subtitle">
+      Available for consulting on Intel SGX/TDX implementation, confidential computing, and secure system architecture.
+    </p>
+    
+    <div class="contact-list">
+      {contacts.map((contact) => (
+        <div class="contact-item">
+          <a href={contact.href} target={contact.type === "linkedin" || contact.type === "github" ? "_blank" : undefined} rel={contact.type === "linkedin" || contact.type === "github" ? "noopener" : undefined}>
+            {contact.text}
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    text-align: center;
+    padding: var(--space-3xl) 0;
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+  
+  .contact h2 {
+    margin-bottom: var(--space-md);
+  }
+  
+  .contact-subtitle {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-xl);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .contact-list {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-lg);
+    flex-wrap: wrap;
+  }
+  
+  .contact-item {
+    font-size: 0.875rem;
+  }
+  
+  .contact-item a {
+    color: var(--color-text);
+    font-weight: 500;
+  }
+  
+  .contact-item a:hover {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+  
+  @media (max-width: 768px) {
+    .contact-list {
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+  }
+</style>

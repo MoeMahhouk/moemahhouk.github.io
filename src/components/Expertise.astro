@@ -1,0 +1,95 @@
+---
+const expertiseItems = [
+  {
+    number: "01",
+    title: "Confidential Computing",
+    description: "Deep expertise in Intel SGX and TDX technologies. Designing secure enclaves and confidential VMs for sensitive workloads across cloud platforms."
+  },
+  {
+    number: "02",
+    title: "Blockchain & MEV",
+    description: "Building secure block construction infrastructure for Ethereum. Implementing privacy-preserving solutions for MEV protection and fair ordering."
+  },
+  {
+    number: "03",
+    title: "Security Architecture",
+    description: "Designing robust security architectures for distributed systems. Implementing attestation protocols and secure key management systems."
+  },
+  {
+    number: "04",
+    title: "Performance Optimization",
+    description: "Published research on SGX performance analysis. Creating benchmarking frameworks and optimizing enclave applications for production workloads."
+  },
+  {
+    number: "05",
+    title: "Full-Stack Development",
+    description: "Ex-Meta engineer with expertise across the stack. From system-level C/C++ to modern React applications, ensuring security at every layer."
+  },
+  {
+    number: "06",
+    title: "Research & Innovation",
+    description: "Academic publications in trusted computing (EuroSec 2021, Elsevier). Bridging the gap between cutting-edge research and practical implementation."
+  }
+];
+---
+
+<section id="expertise" class="expertise">
+  <div class="container">
+    <h2>Core Expertise</h2>
+    <div class="expertise-grid">
+      {expertiseItems.map((item) => (
+        <div class="card">
+          <span class="card-number">{item.number}</span>
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .expertise {
+    background: var(--color-surface);
+  }
+  
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-lg);
+  }
+  
+  .card {
+    padding: var(--space-lg);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  .card-number {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    margin-bottom: var(--space-sm);
+    display: block;
+  }
+  
+  .card h3 {
+    font-size: 1.125rem;
+    margin-bottom: var(--space-sm);
+    margin-top: 0;
+  }
+  
+  .card p {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+</style>

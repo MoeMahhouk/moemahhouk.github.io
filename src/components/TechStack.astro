@@ -1,0 +1,42 @@
+---
+const technologies = [
+  "Intel SGX", "Intel TDX", "Gramine", "Rust", "Go", "C/C++", 
+  "Python", "Solidity", "React", "TypeScript", "GraphQL", 
+  "Docker", "Kubernetes", "Yocto", "Azure", "GCP", "AWS"
+];
+---
+
+<section id="stack" class="stack">
+  <div class="container">
+    <h2>Technology Stack</h2>
+    <div class="tech-list">
+      {technologies.map((tech) => (
+        <span class="tech-item">{tech}</span>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-top: var(--space-lg);
+  }
+  
+  .tech-item {
+    padding: var(--space-xs) var(--space-sm);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+  }
+  
+  .tech-item:hover {
+    border-color: var(--color-accent);
+    background: var(--color-bg);
+    transform: translateY(-2px);
+  }
+</style>

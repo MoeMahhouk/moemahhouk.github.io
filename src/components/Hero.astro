@@ -1,0 +1,143 @@
+---
+---
+
+<section class="hero">
+  <div class="container">
+    <span class="hero-tag">Intel SGX / TDX Specialist</span>
+    <h1>Moe Mahhouk</h1>
+    <p class="hero-subtitle">Building Secure Systems at the Hardware-Software Boundary</p>
+    
+    <div class="badge-group">
+      <div class="badge">
+        <span class="badge-accent">Ex-Meta</span> Full Stack Engineer
+      </div>
+      <div class="badge">
+        <span class="badge-accent">Flashbots</span> TEE R&D Lead
+      </div>
+    </div>
+    
+    <p class="hero-description">
+      Senior Software Engineer specializing in Trusted Execution Environments and confidential computing. 
+      I help organizations implement hardware-based security solutions, from SGX enclaves to confidential VMs, 
+      ensuring data remains protected even from privileged attackers.
+    </p>
+    
+    <div class="btn-group">
+      <a href="#contact" class="btn btn-primary">Get in Touch</a>
+      <a href="https://github.com/moemahhouk" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    padding: var(--space-3xl) 0;
+  }
+  
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-sm);
+  }
+  
+  .hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-lg);
+    font-weight: 400;
+  }
+  
+  .hero-description {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-xl);
+    max-width: 650px;
+  }
+  
+  .badge-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+  }
+  
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-xs) var(--space-sm);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    font-size: 0.875rem;
+  }
+  
+  .badge-accent {
+    color: var(--color-accent);
+    font-weight: 600;
+    margin-right: 0.5rem;
+  }
+  
+  .btn-group {
+    display: flex;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+  }
+  
+  .btn {
+    display: inline-block;
+    padding: var(--space-sm) var(--space-lg);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+  
+  .btn-primary {
+    background: var(--color-text);
+    color: var(--color-bg);
+    border: 2px solid var(--color-text);
+  }
+  
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  
+  .btn-secondary {
+    background: transparent;
+    color: var(--color-text);
+    border: 2px solid var(--color-border);
+  }
+  
+  .btn-secondary:hover {
+    border-color: var(--color-text);
+    text-decoration: none;
+  }
+  
+  @media (max-width: 768px) {
+    .hero {
+      min-height: auto;
+      padding: var(--space-2xl) 0;
+    }
+    
+    .btn-group {
+      flex-direction: column;
+    }
+    
+    .btn {
+      width: 100%;
+      text-align: center;
+    }
+  }
+</style>

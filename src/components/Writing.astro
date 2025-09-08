@@ -1,0 +1,99 @@
+---
+const articles = [
+  {
+    date: "Flashbots Collective",
+    title: "FlashWares I: TEEs feat. Intel SGX",
+    url: "https://collective.flashbots.net/t/flashwares-i-tees-feat-intel-sgx/3405",
+    description: "Comprehensive introduction to Trusted Execution Environments and Intel SGX architecture for blockchain applications."
+  },
+  {
+    date: "Technical Deep Dive",
+    title: "Loose Seal: Crash-Tolerant TDX Applications",
+    url: "https://collective.flashbots.net/t/loose-seal-enabling-crash-tolerant-tdx-applications-by-utilizing-sgx-sealing-provider-sidecar/4243",
+    description: "Novel approach to enabling crash tolerance in TDX applications through SGX sealing provider sidecars."
+  },
+  {
+    date: "Infrastructure",
+    title: "Building Secure Ethereum Blocks on Intel TDX",
+    url: "https://collective.flashbots.net/t/building-secure-ethereum-blocks-on-minimal-intel-tdx-confidential-vms/3795",
+    description: "Architecture and implementation guide for secure block building using minimal confidential VMs."
+  },
+  {
+    date: "Research",
+    title: "Network-Level Censorship: Understanding the Problem",
+    url: "https://collective.flashbots.net/t/network-level-censorship-understanding-the-problem/4769",
+    description: "Analysis of censorship resistance mechanisms and the role of TEEs in preserving transaction neutrality."
+  }
+];
+---
+
+<section id="writing" class="writing">
+  <div class="container">
+    <h2>Thought Leadership</h2>
+    <div class="writing-grid">
+      {articles.map((article) => (
+        <article class="blog-card">
+          <span class="blog-date">{article.date}</span>
+          <h3>
+            <a href={article.url} target="_blank" rel="noopener">
+              {article.title}
+            </a>
+          </h3>
+          <p>{article.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .writing {
+    background: var(--color-surface);
+  }
+  
+  .writing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-lg);
+  }
+  
+  .blog-card {
+    padding-left: var(--space-md);
+    border-left: 2px solid var(--color-border);
+    transition: border-color 0.2s ease;
+  }
+  
+  .blog-card:hover {
+    border-left-color: var(--color-accent);
+  }
+  
+  .blog-date {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-xs);
+    display: block;
+  }
+  
+  .blog-card h3 {
+    font-size: 1.125rem;
+    margin: var(--space-xs) 0 var(--space-sm) 0;
+  }
+  
+  .blog-card a {
+    color: var(--color-text);
+  }
+  
+  .blog-card a:hover {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+  
+  .blog-card p {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+</style>
