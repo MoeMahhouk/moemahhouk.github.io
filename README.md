@@ -64,12 +64,45 @@ python3 -m http.server 8000 --directory dist
 
 ## 📦 Deployment
 
-The `dist/` folder contains all static files ready for deployment to any static hosting service:
+### GitHub Pages (Recommended)
+
+This project is configured for automatic deployment to GitHub Pages:
+
+1. **Push to GitHub:**
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git branch -M main
+   git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+   git push -u origin main
+   ```
+
+2. **Enable GitHub Pages:**
+   - Go to your repository Settings
+   - Navigate to Pages section
+   - Under "Build and deployment", select "GitHub Actions" as the source
+   - The workflow will automatically run when you push to the main branch
+
+3. **Update Configuration:**
+   - Edit `astro.config.mjs` to set your site URL:
+     ```javascript
+     site: 'https://YOUR_USERNAME.github.io',
+     // If using a project site (not user/org site), add:
+     // base: '/YOUR_REPOSITORY_NAME',
+     ```
+
+4. **Your site will be available at:**
+   - User/Organization site: `https://YOUR_USERNAME.github.io/`
+   - Project site: `https://YOUR_USERNAME.github.io/YOUR_REPOSITORY/`
+
+### Other Hosting Options
+
+The `dist/` folder contains all static files ready for deployment to:
 - Netlify
 - Vercel
-- GitHub Pages
 - AWS S3
-- Any web server
+- Any static web server
 
 Simply upload the contents of the `dist/` folder to your hosting provider.
 
