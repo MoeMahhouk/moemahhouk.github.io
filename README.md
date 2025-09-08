@@ -1,127 +1,47 @@
-# Moe Mahhouk - Portfolio Website
+# Moe Mahhouk
 
-A clean, minimalist portfolio website built with Astro - featuring zero JavaScript by default for optimal performance.
+**Intel SGX/TDX Specialist | Confidential Computing Expert | Full Stack Engineer**
 
-## 🚀 Project Structure
+## 👋 About Me
 
-```
-moemahhouk/
-├── src/
-│   ├── components/
-│   │   ├── Contact.astro      # Contact information section
-│   │   ├── Expertise.astro    # Core expertise grid
-│   │   ├── Hero.astro         # Hero/landing section
-│   │   ├── Projects.astro     # Featured projects showcase
-│   │   ├── TechStack.astro    # Technology stack badges
-│   │   └── Writing.astro      # Blog/articles section
-│   ├── layouts/
-│   │   └── Layout.astro       # Base layout with navigation
-│   └── pages/
-│       └── index.astro        # Main page
-├── dist/                      # Built static files
-├── package.json              # Project dependencies
-└── astro.config.mjs          # Astro configuration
-```
+Senior Software Engineer specializing in Trusted Execution Environments and confidential computing. I help organizations implement hardware-based security solutions, from SGX enclaves to confidential VMs, ensuring data remains protected even from privileged attackers.
 
-## 🎨 Design Features
+- 🔐 **Current**: R&D Senior Software Engineer at Flashbots, building secure Ethereum infrastructure
+- 🏢 **Previously**: Full Stack Software Engineer at Meta
+- 🎓 **Research**: Published work on SGX performance analysis (EuroSec 2021, Elsevier)
+- 🌐 **Portfolio**: [moemahhouk.github.io](https://moemahhouk.github.io)
 
-- **Zero JavaScript by default** - Pure HTML/CSS for maximum performance
-- **Minimalist design** - Clean, professional appearance
-- **Responsive layout** - Works on all devices
-- **Dark mode support** - Automatic based on system preferences
-- **Semantic HTML** - Accessible and SEO-friendly
+## 🛠️ Core Expertise
 
-## 🛠️ Development
+- **Confidential Computing**: Intel SGX, TDX, Gramine, Attestation Protocols
+- **Blockchain & MEV**: Ethereum block building, MEV protection, fair ordering
+- **Systems Programming**: C/C++, Rust, Go
+- **Full Stack**: React, TypeScript, GraphQL, Node.js
 
-### Prerequisites
-- Node.js 18.17.1 or higher
-- npm
+## 📚 Featured Projects
 
-### Install dependencies
-```bash
-npm install
-```
+### [BuilderNet](https://buildernet.org/)
+Secure Ethereum block building infrastructure using TEE technology for transaction privacy and MEV protection at scale.
 
-### Start development server
-```bash
-npm run dev
-```
+### [SGXoMeter](https://github.com/MoeMahhouk/SGXoMeter)
+Open-source modular benchmark framework for Intel SGX, published at EuroSec 2021.
 
-### Build for production
-```bash
-npm run build
-```
+### [Gramine Sealing Key Provider](https://github.com/MoeMahhouk/gramine-sealing-key-provider)
+Crash-tolerant sealing key provider service for confidential VMs.
 
-### Preview production build
-```bash
-npm run preview
-```
+## 📝 Recent Writing
 
-Or use Python's built-in server:
-```bash
-python3 -m http.server 8000 --directory dist
-```
+- [FlashWares I: TEEs feat. Intel SGX](https://collective.flashbots.net/t/flashwares-i-tees-feat-intel-sgx/3405)
+- [Loose Seal: Crash-Tolerant TDX Applications](https://collective.flashbots.net/t/loose-seal-enabling-crash-tolerant-tdx-applications-by-utilizing-sgx-sealing-provider-sidecar/4243)
+- [Building Secure Ethereum Blocks on Intel TDX](https://collective.flashbots.net/t/building-secure-ethereum-blocks-on-minimal-intel-tdx-confidential-vms/3795)
+- [Network-Level Censorship: Understanding the Problem](https://collective.flashbots.net/t/network-level-censorship-understanding-the-problem/4769)
 
-## 📦 Deployment
+## 📫 Get in Touch
 
-### GitHub Pages (Recommended)
+- 📧 Email: moe-mahhouk@outlook.com
+- 💼 LinkedIn: [linkedin.com/in/moemahhouk](https://linkedin.com/in/moemahhouk)
+- 🌐 Website: [moemahhouk.github.io](https://moemahhouk.github.io)
 
-This project is configured for automatic deployment to GitHub Pages:
+---
 
-1. **Push to GitHub:**
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit"
-   git branch -M main
-   git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-   git push -u origin main
-   ```
-
-2. **Enable GitHub Pages:**
-   - Go to your repository Settings
-   - Navigate to Pages section
-   - Under "Build and deployment", select "GitHub Actions" as the source
-   - The workflow will automatically run when you push to the main branch
-
-3. **Update Configuration:**
-   - Edit `astro.config.mjs` to set your site URL:
-     ```javascript
-     site: 'https://YOUR_USERNAME.github.io',
-     // If using a project site (not user/org site), add:
-     // base: '/YOUR_REPOSITORY_NAME',
-     ```
-
-4. **Your site will be available at:**
-   - User/Organization site: `https://YOUR_USERNAME.github.io/`
-   - Project site: `https://YOUR_USERNAME.github.io/YOUR_REPOSITORY/`
-
-### Other Hosting Options
-
-The `dist/` folder contains all static files ready for deployment to:
-- Netlify
-- Vercel
-- AWS S3
-- Any static web server
-
-Simply upload the contents of the `dist/` folder to your hosting provider.
-
-## 🎯 Key Sections
-
-1. **Hero** - Introduction with name, title, and key affiliations
-2. **Expertise** - Six core competency areas
-3. **Projects** - Featured work including BuilderNet, SGXoMeter, and more
-4. **Writing** - Technical articles and thought leadership
-5. **Tech Stack** - Technologies and tools
-6. **Contact** - Email, phone, LinkedIn, and GitHub
-
-## 🔧 Customization
-
-All content is component-based and easy to modify:
-- Edit components in `src/components/` to update content
-- Modify styles in `src/layouts/Layout.astro` for global styling
-- Update colors and spacing using CSS custom properties
-
-## 📄 License
-
-This project is a personal portfolio website for Moe Mahhouk.
+*Available for consulting on Intel SGX/TDX implementation, confidential computing, and secure system architecture.*
