@@ -2,7 +2,7 @@
 const contacts = [
   { type: "email", text: "moe-mahhouk@outlook.com", href: "mailto:moe-mahhouk@outlook.com" },
   { type: "phone", text: "+49 178 1722756", href: "tel:+491781722756" },
-  { type: "linkedin", text: "LinkedIn", href: "https://linkedin.com/in/moemahhouk" },
+  { type: "linkedin", text: "LinkedIn", href: "https://www.linkedin.com/in/moe-mahhouk/" },
   { type: "github", text: "GitHub", href: "https://github.com/moemahhouk" }
 ];
 ---
@@ -16,11 +16,12 @@ const contacts = [
     
     <div class="contact-list">
       {contacts.map((contact) => (
-        <div class="contact-item">
-          <a href={contact.href} target={contact.type === "linkedin" || contact.type === "github" ? "_blank" : undefined} rel={contact.type === "linkedin" || contact.type === "github" ? "noopener" : undefined}>
-            {contact.text}
-          </a>
-        </div>
+        <a href={contact.href} 
+           target={contact.type === "linkedin" || contact.type === "github" ? "_blank" : undefined} 
+           rel={contact.type === "linkedin" || contact.type === "github" ? "noopener" : undefined}
+           class="contact-item">
+          <span class="contact-text">{contact.text}</span>
+        </a>
       ))}
     </div>
   </div>
@@ -55,22 +56,43 @@ const contacts = [
   
   .contact-item {
     font-size: 0.875rem;
-  }
-  
-  .contact-item a {
-    color: var(--color-text);
     font-weight: 500;
+    color: var(--color-text);
+    padding: 10px 20px;
+    border: 1px solid var(--color-border);
+    border-radius: 24px;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
   }
   
-  .contact-item a:hover {
-    color: var(--color-accent);
-    text-decoration: none;
+  .contact-item:hover {
+    border-color: var(--color-text);
+    transform: translateY(-2px);
+    opacity: 1;
+  }
+  
+  /* Add dots decoration above contact section */
+  .contact::before {
+    content: '• • •';
+    display: block;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--color-border);
+    letter-spacing: 0.5rem;
+    margin-bottom: var(--space-xl);
   }
   
   @media (max-width: 768px) {
     .contact-list {
       flex-direction: column;
       gap: var(--space-sm);
+      align-items: center;
+    }
+    
+    .contact-item {
+      width: 200px;
+      justify-content: center;
     }
   }
 </style>

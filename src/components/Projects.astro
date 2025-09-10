@@ -39,7 +39,7 @@ const projects = [
           <p>{project.description}</p>
           <div class="project-links">
             {project.links.map((link) => (
-              <a href={link.url} target="_blank" rel="noopener">{link.text}</a>
+              <a href={link.url} target="_blank" rel="noopener">{link.text} →</a>
             ))}
           </div>
         </article>
@@ -56,9 +56,14 @@ const projects = [
   
   .project-card {
     padding: var(--space-lg);
-    border-left: 3px solid var(--color-accent);
+    border-left: 3px solid var(--color-text);
     background: var(--color-surface);
-    border-radius: 4px;
+    border-radius: 0 8px 8px 0;
+    transition: transform 0.2s ease;
+  }
+  
+  .project-card:hover {
+    transform: translateX(4px);
   }
   
   .project-tag {
@@ -78,23 +83,26 @@ const projects = [
   .project-card p {
     color: var(--color-text-muted);
     margin-bottom: var(--space-md);
+    line-height: 1.6;
   }
   
   .project-links {
     display: flex;
-    gap: var(--space-sm);
+    gap: var(--space-md);
     flex-wrap: wrap;
   }
   
   .project-links a {
     font-size: 0.875rem;
-    padding: var(--space-xs) var(--space-sm);
-    border: 1px solid var(--color-border);
-    border-radius: 4px;
+    font-weight: 500;
+    color: var(--color-text);
+    display: inline-flex;
+    align-items: center;
+    transition: transform 0.2s ease;
   }
   
   .project-links a:hover {
-    border-color: var(--color-accent);
-    text-decoration: none;
+    transform: translateX(2px);
+    opacity: 1;
   }
 </style>

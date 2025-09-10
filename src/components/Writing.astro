@@ -64,7 +64,7 @@ const articles = [
   }
   
   .blog-card:hover {
-    border-left-color: var(--color-accent);
+    border-left-color: var(--color-text);
   }
   
   .blog-date {
@@ -83,11 +83,11 @@ const articles = [
   
   .blog-card a {
     color: var(--color-text);
+    transition: opacity 0.2s ease;
   }
   
   .blog-card a:hover {
-    color: var(--color-accent);
-    text-decoration: none;
+    opacity: 0.7;
   }
   
   .blog-card p {

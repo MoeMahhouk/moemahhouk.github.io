@@ -3,16 +3,18 @@
 
 <section class="hero">
   <div class="container">
-    <span class="hero-tag">Intel SGX / TDX Specialist</span>
+    <span class="hero-tag">Intel SGX/TDX Specialist</span>
     <h1>Moe Mahhouk</h1>
     <p class="hero-subtitle">Building Secure Systems at the Hardware-Software Boundary</p>
     
     <div class="badge-group">
       <div class="badge">
-        <span class="badge-accent">Ex-Meta</span> Full Stack Engineer
+        <span class="badge-dot">•</span>
+        <span><strong>Ex-Meta</strong> Full Stack Engineer</span>
       </div>
       <div class="badge">
-        <span class="badge-accent">Flashbots</span> R&D Senior Software Engineer
+        <span class="badge-dot">•</span>
+        <span><strong>Flashbots</strong> R&D Senior Software Engineer</span>
       </div>
     </div>
     
@@ -24,27 +26,45 @@
     
     <div class="btn-group">
       <a href="#contact" class="btn btn-primary">Get in Touch</a>
-      <a href="https://github.com/moemahhouk" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
+      <a href="https://github.com/moemahhouk" target="_blank" rel="noopener" class="btn btn-secondary">View GitHub</a>
     </div>
   </div>
 </section>
 
 <style>
   .hero {
-    min-height: 80vh;
+    min-height: 85vh;
     display: flex;
     align-items: center;
     padding: var(--space-3xl) 0;
+    position: relative;
+  }
+  
+  /* Decorative dots */
+  .hero::before {
+    content: '• • •';
+    position: absolute;
+    top: 50%;
+    right: 10%;
+    font-size: 2rem;
+    color: var(--color-border);
+    letter-spacing: 1rem;
+    transform: translateY(-50%) rotate(90deg);
+    opacity: 0.5;
   }
   
   .hero-tag {
     display: inline-block;
     font-size: 0.875rem;
     font-weight: 500;
-    color: var(--color-accent);
+    color: var(--color-text-muted);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.1em;
     margin-bottom: var(--space-sm);
+  }
+  
+  .hero h1 {
+    margin-bottom: var(--space-md);
   }
   
   .hero-subtitle {
@@ -52,6 +72,7 @@
     color: var(--color-text-muted);
     margin-bottom: var(--space-lg);
     font-weight: 400;
+    max-width: 600px;
   }
   
   .hero-description {
@@ -65,24 +86,24 @@
   .badge-group {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-sm);
+    gap: var(--space-md);
     margin-bottom: var(--space-lg);
   }
   
   .badge {
     display: inline-flex;
     align-items: center;
-    padding: var(--space-xs) var(--space-sm);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 4px;
+    gap: var(--space-xs);
     font-size: 0.875rem;
+    color: var(--color-text);
   }
   
-  .badge-accent {
-    color: var(--color-accent);
+  .badge-dot {
+    color: var(--color-text-muted);
+  }
+  
+  .badge strong {
     font-weight: 600;
-    margin-right: 0.5rem;
   }
   
   .btn-group {
@@ -93,11 +114,11 @@
   
   .btn {
     display: inline-block;
-    padding: var(--space-sm) var(--space-lg);
+    padding: 12px 24px;
     font-size: 0.875rem;
     font-weight: 500;
     text-decoration: none;
-    border-radius: 4px;
+    border-radius: 8px;
     transition: all 0.2s ease;
     cursor: pointer;
   }
@@ -111,7 +132,7 @@
   .btn-primary:hover {
     background: transparent;
     color: var(--color-text);
-    text-decoration: none;
+    opacity: 1;
   }
   
   .btn-secondary {
@@ -122,13 +143,17 @@
   
   .btn-secondary:hover {
     border-color: var(--color-text);
-    text-decoration: none;
+    opacity: 1;
   }
   
   @media (max-width: 768px) {
     .hero {
       min-height: auto;
       padding: var(--space-2xl) 0;
+    }
+    
+    .hero::before {
+      display: none;
     }
     
     .btn-group {

@@ -21,22 +21,48 @@ const technologies = [
   .tech-list {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-xs);
+    gap: var(--space-sm);
     margin-top: var(--space-lg);
   }
   
   .tech-item {
-    padding: var(--space-xs) var(--space-sm);
-    background: var(--color-surface);
+    padding: 10px 16px;
+    background: var(--color-bg);
     border: 1px solid var(--color-border);
-    border-radius: 4px;
+    border-radius: 24px;
     font-size: 0.875rem;
+    font-weight: 500;
     transition: all 0.2s ease;
+    position: relative;
   }
   
   .tech-item:hover {
-    border-color: var(--color-accent);
-    background: var(--color-bg);
+    border-color: var(--color-text);
     transform: translateY(-2px);
+  }
+  
+  /* Add a subtle dot on hover */
+  .tech-item::before {
+    content: '•';
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  
+  .tech-item:hover {
+    padding-left: 24px;
+  }
+  
+  .tech-item:hover::before {
+    opacity: 1;
+  }
+  
+  @media (max-width: 768px) {
+    .tech-list {
+      gap: var(--space-xs);
+    }
   }
 </style>

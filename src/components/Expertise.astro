@@ -55,27 +55,27 @@ const expertiseItems = [
   
   .expertise-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
     gap: var(--space-lg);
   }
   
   .card {
     padding: var(--space-lg);
     background: var(--color-bg);
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
+    border-radius: 12px;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
   }
   
   .card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
   }
   
   .card-number {
-    font-size: 0.875rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    color: var(--color-accent);
+    color: var(--color-text-muted);
     margin-bottom: var(--space-sm);
     display: block;
   }
@@ -91,5 +91,21 @@ const expertiseItems = [
     font-size: 0.875rem;
     line-height: 1.6;
     margin: 0;
+  }
+  
+  /* Subtle dot decoration */
+  .card::after {
+    content: '•';
+    position: absolute;
+    top: var(--space-lg);
+    right: var(--space-lg);
+    font-size: 0.75rem;
+    color: var(--color-border);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  
+  .card:hover::after {
+    opacity: 1;
   }
 </style>
