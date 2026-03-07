@@ -5,10 +5,9 @@ const projects = [
     tag: "PRODUCTION",
     title: "BuilderNet",
     description: "Led design and implementation of secure Ethereum block building infrastructure using TEE technology, ensuring transaction privacy and MEV protection at scale.",
-    tech: ["Intel SGX", "Rust", "Ethereum"],
+    tech: ["Intel TDX", "Rust", "Go", "Ethereum"],
     links: [
-      { text: "VIEW PROJECT", url: "https://buildernet.org/" },
-      { text: "GITHUB", url: "https://github.com/flashbots/meta-evm" }
+      { text: "VIEW PROJECT", url: "https://buildernet.org/" }
     ]
   },
   {
@@ -26,7 +25,7 @@ const projects = [
     tag: "INFRASTRUCTURE",
     title: "Gramine Sealing Key Provider",
     description: "Implemented crash-tolerant sealing key provider service for confidential VMs, enabling secure key management and data persistence across TEE restarts.",
-    tech: ["Gramine", "Intel TDX", "Go"],
+    tech: ["Gramine", "Intel SGX", "Rust"],
     links: [
       { text: "VIEW SOURCE", url: "https://github.com/MoeMahhouk/gramine-sealing-key-provider" }
     ]
