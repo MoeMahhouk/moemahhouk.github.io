@@ -3,76 +3,226 @@
 
 <section class="hero">
   <div class="container">
-    <span class="hero-tag">Intel SGX/TDX Specialist</span>
-    <h1>Moe Mahhouk</h1>
-    <p class="hero-subtitle">Building Secure Systems at the Hardware-Software Boundary</p>
+    <div class="hero-badge">
+      <span class="badge-indicator">▪</span>
+      <span>CONFIDENTIAL COMPUTING SPECIALIST</span>
+      <span class="badge-indicator">▪</span>
+    </div>
     
-    <div class="badge-group">
-      <div class="badge">
-        <span class="badge-dot">•</span>
-        <span><strong>Ex-Meta</strong> Full Stack Engineer</span>
+    <h1 class="hero-title">
+      <span class="title-line">MOE MAHHOUK</span>
+      <span class="title-cursor">_</span>
+    </h1>
+    
+    <p class="hero-subtitle">
+      Building Secure Systems at the Hardware-Software Boundary
+    </p>
+    
+    <div class="terminal-block">
+      <div class="terminal-header">
+        <span class="terminal-dots">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span class="terminal-title">CAREER.SH</span>
       </div>
-      <div class="badge">
-        <span class="badge-dot">•</span>
-        <span><strong>Flashbots</strong> R&D Senior Software Engineer</span>
+      <div class="terminal-content">
+        <div class="terminal-line">
+          <span class="prompt">$</span>
+          <span class="command">whoami</span>
+        </div>
+        <div class="terminal-output">
+          <div>→ Staff Software Engineer @ Flashbots</div>
+          <div>→ Ex-Meta Full Stack Engineer</div>
+          <div>→ Academic Publications in Security & Trusted Computing</div>
+          <div>→ Published Researcher in Trusted Computing</div>
+        </div>
       </div>
     </div>
     
     <p class="hero-description">
-      Senior Software Engineer specializing in Trusted Execution Environments and confidential computing. 
+      Staff Software Engineer specializing in Trusted Execution Environments and confidential computing. 
       I help organizations implement hardware-based security solutions, from SGX enclaves to confidential VMs, 
       ensuring data remains protected even from privileged attackers.
     </p>
     
     <div class="btn-group">
-      <a href="#contact" class="btn btn-primary">Get in Touch</a>
-      <a href="https://github.com/moemahhouk" target="_blank" rel="noopener" class="btn btn-secondary">View GitHub</a>
+      <a href="#contact" class="btn btn-primary">
+        <span class="btn-bracket">[</span>
+        <span>GET IN TOUCH</span>
+        <span class="btn-bracket">]</span>
+      </a>
+      <a href="https://github.com/moemahhouk" target="_blank" rel="noopener" class="btn btn-secondary">
+        <span class="btn-bracket">[</span>
+        <span>VIEW GITHUB</span>
+        <span class="btn-bracket">]</span>
+      </a>
+    </div>
+    
+    <div class="hero-status">
+      <span class="status-indicator"></span>
+      <span>STATUS: AVAILABLE FOR PROJECTS</span>
     </div>
   </div>
 </section>
 
 <style>
   .hero {
-    min-height: 85vh;
+    min-height: 90vh;
     display: flex;
     align-items: center;
     padding: var(--space-3xl) 0;
     position: relative;
   }
   
-  /* Decorative dots */
-  .hero::before {
-    content: '• • •';
-    position: absolute;
-    top: 50%;
-    right: 10%;
-    font-size: 2rem;
-    color: var(--color-border);
-    letter-spacing: 1rem;
-    transform: translateY(-50%) rotate(90deg);
-    opacity: 0.5;
-  }
-  
-  .hero-tag {
-    display: inline-block;
-    font-size: 0.875rem;
-    font-weight: 500;
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
     color: var(--color-text-muted);
-    text-transform: uppercase;
     letter-spacing: 0.1em;
-    margin-bottom: var(--space-sm);
+    margin-bottom: var(--space-lg);
+    animation: fadeIn 0.6s ease-out;
   }
   
-  .hero h1 {
+  .badge-indicator {
+    color: var(--color-primary);
+    animation: blink 2s ease-in-out infinite;
+  }
+  
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .hero-title {
+    display: inline-flex;
+    align-items: baseline;
     margin-bottom: var(--space-md);
+    animation: slideIn 0.6s ease-out 0.1s both;
+  }
+  
+  .title-cursor {
+    animation: cursorBlink 1s ease-in-out infinite;
+    color: var(--color-primary);
+    margin-left: 2px;
+  }
+  
+  @keyframes cursorBlink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+  
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
   }
   
   .hero-subtitle {
     font-size: 1.25rem;
     color: var(--color-text-muted);
-    margin-bottom: var(--space-lg);
-    font-weight: 400;
+    margin-bottom: var(--space-xl);
     max-width: 600px;
+    animation: fadeIn 0.6s ease-out 0.2s both;
+  }
+  
+  .terminal-block {
+    background: var(--color-surface);
+    border: 2px solid var(--color-text);
+    margin-bottom: var(--space-xl);
+    max-width: 600px;
+    animation: fadeIn 0.6s ease-out 0.3s both;
+  }
+  
+  .terminal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-xs) var(--space-sm);
+    border-bottom: 2px solid var(--color-text);
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+  
+  .terminal-dots {
+    display: flex;
+    gap: 6px;
+  }
+  
+  .terminal-dots span {
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--color-bg);
+    display: block;
+  }
+  
+  .terminal-dots span:nth-child(1) {
+    background: var(--color-accent);
+  }
+  
+  .terminal-dots span:nth-child(2) {
+    background: var(--color-warning);
+  }
+  
+  .terminal-dots span:nth-child(3) {
+    background: var(--color-secondary);
+  }
+  
+  .terminal-title {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+  
+  .terminal-content {
+    padding: var(--space-sm);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+  
+  .terminal-line {
+    display: flex;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-xs);
+  }
+  
+  .prompt {
+    color: var(--color-primary);
+  }
+  
+  .command {
+    color: var(--color-text);
+  }
+  
+  .terminal-output {
+    margin-left: var(--space-md);
+    color: var(--color-text-muted);
+    line-height: 1.8;
+  }
+  
+  .terminal-output div {
+    position: relative;
+    padding-left: var(--space-sm);
   }
   
   .hero-description {
@@ -81,69 +231,100 @@
     color: var(--color-text-muted);
     margin-bottom: var(--space-xl);
     max-width: 650px;
-  }
-  
-  .badge-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-md);
-    margin-bottom: var(--space-lg);
-  }
-  
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    font-size: 0.875rem;
-    color: var(--color-text);
-  }
-  
-  .badge-dot {
-    color: var(--color-text-muted);
-  }
-  
-  .badge strong {
-    font-weight: 600;
+    animation: fadeIn 0.6s ease-out 0.4s both;
   }
   
   .btn-group {
     display: flex;
-    gap: var(--space-sm);
+    gap: var(--space-md);
     flex-wrap: wrap;
+    margin-bottom: var(--space-xl);
+    animation: fadeIn 0.6s ease-out 0.5s both;
   }
   
   .btn {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
     padding: 12px 24px;
+    font-family: var(--font-mono);
     font-size: 0.875rem;
     font-weight: 500;
     text-decoration: none;
-    border-radius: 8px;
-    transition: all 0.2s ease;
-    cursor: pointer;
+    letter-spacing: 0.1em;
+    transition: all var(--transition);
+    position: relative;
+    border: 2px solid var(--color-text);
+  }
+  
+  .btn-bracket {
+    transition: all var(--transition);
   }
   
   .btn-primary {
     background: var(--color-text);
     color: var(--color-bg);
-    border: 2px solid var(--color-text);
+  }
+  
+  .btn-primary .btn-bracket {
+    color: var(--color-bg);
+    opacity: 0.5;
   }
   
   .btn-primary:hover {
-    background: transparent;
-    color: var(--color-text);
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+  
+  .btn-primary:hover .btn-bracket {
     opacity: 1;
   }
   
   .btn-secondary {
     background: transparent;
     color: var(--color-text);
-    border: 2px solid var(--color-border);
+  }
+  
+  .btn-secondary .btn-bracket {
+    color: var(--color-primary);
   }
   
   .btn-secondary:hover {
-    border-color: var(--color-text);
-    opacity: 1;
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+  
+  .btn-secondary:hover .btn-bracket {
+    color: var(--color-bg);
+  }
+  
+  .hero-status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    letter-spacing: 0.1em;
+    animation: fadeIn 0.6s ease-out 0.6s both;
+  }
+  
+  .status-indicator {
+    width: 8px;
+    height: 8px;
+    background: var(--color-secondary);
+    display: block;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.5;
+      transform: scale(1.2);
+    }
   }
   
   @media (max-width: 768px) {
@@ -152,17 +333,17 @@
       padding: var(--space-2xl) 0;
     }
     
-    .hero::before {
-      display: none;
-    }
-    
     .btn-group {
       flex-direction: column;
     }
     
     .btn {
       width: 100%;
-      text-align: center;
+      justify-content: center;
+    }
+    
+    .terminal-block {
+      max-width: 100%;
     }
   }
 </style>

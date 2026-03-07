@@ -1,68 +1,118 @@
 ---
-const technologies = [
-  "Intel SGX", "Intel TDX", "Gramine", "Rust", "Go", "C/C++", 
-  "Python", "Solidity", "React", "TypeScript", "GraphQL", 
-  "Docker", "Kubernetes", "Yocto", "Azure", "GCP", "AWS"
+const techCategories = [
+  {
+    name: "SECURITY",
+    items: ["Intel SGX", "Intel TDX", "Gramine", "Attestation"]
+  },
+  {
+    name: "LANGUAGES",
+    items: ["Rust", "Go", "C/C++", "Python", "TypeScript"]
+  },
+  {
+    name: "FRONTEND",
+    items: ["React", "GraphQL", "Relay", "Next.js"]
+  },
+  {
+    name: "INFRASTRUCTURE",
+    items: ["Docker", "Yocto", "Terraform", "Mkosi"]
+  },
+  {
+    name: "CLOUD",
+    items: ["AWS", "Azure", "GCP"]
+  },
+  {
+    name: "TOOLS",
+    items: ["Git", "CI/CD", "CMake", "SQL"]
+  }
 ];
 ---
 
 <section id="stack" class="stack">
   <div class="container">
-    <h2>Technology Stack</h2>
-    <div class="tech-list">
-      {technologies.map((tech) => (
-        <span class="tech-item">{tech}</span>
+    <h2>// TECHNOLOGY STACK</h2>
+    <div class="stack-grid">
+      {techCategories.map((category) => (
+        <div class="category-block">
+          <div class="category-header">
+            <span class="category-name">[{category.name}]</span>
+          </div>
+          <div class="tech-list">
+            {category.items.map((tech) => (
+              <span class="tech-tag">{tech}</span>
+            ))}
+          </div>
+        </div>
       ))}
     </div>
   </div>
 </section>
 
 <style>
-  .tech-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-sm);
-    margin-top: var(--space-lg);
+  .stack h2 {
+    margin-bottom: var(--space-2xl);
   }
   
-  .tech-item {
-    padding: 10px 16px;
-    background: var(--color-bg);
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-lg);
+  }
+  
+  .category-block {
+    padding: var(--space-md);
+    background: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: 24px;
-    font-size: 0.875rem;
-    font-weight: 500;
-    transition: all 0.2s ease;
-    position: relative;
+    transition: all var(--transition);
   }
   
-  .tech-item:hover {
+  .category-block:hover {
     border-color: var(--color-text);
     transform: translateY(-2px);
   }
   
-  /* Add a subtle dot on hover */
-  .tech-item::before {
-    content: '•';
-    position: absolute;
-    left: 8px;
-    top: 50%;
-    transform: translateY(-50%);
-    opacity: 0;
-    transition: opacity 0.2s ease;
+  .category-header {
+    margin-bottom: var(--space-sm);
+    padding-bottom: var(--space-xs);
+    border-bottom: 1px solid var(--color-border);
   }
   
-  .tech-item:hover {
-    padding-left: 24px;
+  .category-name {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--color-text);
   }
   
-  .tech-item:hover::before {
-    opacity: 1;
+  .tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+  
+  .tech-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+    transition: all var(--transition);
+  }
+  
+  .category-block:hover .tech-tag {
+    border-color: var(--color-text-muted);
+  }
+  
+  .tech-tag:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+    border-color: var(--color-text);
   }
   
   @media (max-width: 768px) {
-    .tech-list {
-      gap: var(--space-xs);
+    .stack-grid {
+      grid-template-columns: 1fr;
     }
   }
 </style>

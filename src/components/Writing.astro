@@ -1,45 +1,64 @@
 ---
 const articles = [
   {
-    date: "Flashbots Collective",
-    title: "FlashWares I: TEEs feat. Intel SGX",
-    url: "https://collective.flashbots.net/t/flashwares-i-tees-feat-intel-sgx/3405",
-    description: "Comprehensive introduction to Trusted Execution Environments and Intel SGX architecture for blockchain applications."
-  },
-  {
-    date: "Technical Deep Dive",
-    title: "Loose Seal: Crash-Tolerant TDX Applications",
-    url: "https://collective.flashbots.net/t/loose-seal-enabling-crash-tolerant-tdx-applications-by-utilizing-sgx-sealing-provider-sidecar/4243",
-    description: "Novel approach to enabling crash tolerance in TDX applications through SGX sealing provider sidecars."
-  },
-  {
-    date: "Infrastructure",
-    title: "Building Secure Ethereum Blocks on Intel TDX",
-    url: "https://collective.flashbots.net/t/building-secure-ethereum-blocks-on-minimal-intel-tdx-confidential-vms/3795",
-    description: "Architecture and implementation guide for secure block building using minimal confidential VMs."
-  },
-  {
-    date: "Research",
+    date: "2025.05",
     title: "Network-Level Censorship: Understanding the Problem",
     url: "https://collective.flashbots.net/t/network-level-censorship-understanding-the-problem/4769",
-    description: "Analysis of censorship resistance mechanisms and the role of TEEs in preserving transaction neutrality."
+    description: "Analysis of censorship resistance mechanisms and the role of TEEs in preserving transaction neutrality.",
+    readTime: "8 MIN",
+    category: "ANALYSIS"
+  },
+  {
+    date: "2024.12",
+    title: "Loose Seal: Crash-Tolerant TDX Applications",
+    url: "https://collective.flashbots.net/t/loose-seal-enabling-crash-tolerant-tdx-applications-by-utilizing-sgx-sealing-provider-sidecar/4243",
+    description: "Novel approach to enabling crash tolerance in TDX applications through SGX sealing provider sidecars.",
+    readTime: "15 MIN",
+    category: "RESEARCH"
+  },
+  {
+    date: "2024.08",
+    title: "Building Secure Ethereum Blocks on Intel TDX",
+    url: "https://collective.flashbots.net/t/building-secure-ethereum-blocks-on-minimal-intel-tdx-confidential-vms/3795",
+    description: "Architecture and implementation guide for secure block building using minimal confidential VMs.",
+    readTime: "10 MIN",
+    category: "INFRASTRUCTURE"
+  },
+  {
+    date: "2024.05",
+    title: "FlashWares I: TEEs feat. Intel SGX",
+    url: "https://collective.flashbots.net/t/flashwares-i-tees-feat-intel-sgx/3405",
+    description: "Comprehensive introduction to Trusted Execution Environments and Intel SGX architecture for blockchain applications.",
+    readTime: "12 MIN",
+    category: "TECHNICAL"
   }
 ];
 ---
 
 <section id="writing" class="writing">
   <div class="container">
-    <h2>Thought Leadership</h2>
-    <div class="writing-grid">
-      {articles.map((article) => (
-        <article class="blog-card">
-          <span class="blog-date">{article.date}</span>
-          <h3>
-            <a href={article.url} target="_blank" rel="noopener">
-              {article.title}
+    <h2>// THOUGHT LEADERSHIP</h2>
+    <div class="writing-list">
+      {articles.map((article, index) => (
+        <article class="article-item">
+          <div class="article-index">{String(index + 1).padStart(2, '0')}</div>
+          <div class="article-content">
+            <div class="article-meta">
+              <span class="article-date">{article.date}</span>
+              <span class="article-separator">▪</span>
+              <span class="article-category">[{article.category}]</span>
+            </div>
+            <h3 class="article-title">
+              <a href={article.url} target="_blank" rel="noopener" aria-label={`Read article: ${article.title}`}>
+                {article.title}
+              </a>
+            </h3>
+            <p class="article-description">{article.description}</p>
+            <a href={article.url} target="_blank" rel="noopener" class="article-link" aria-label={`Read article: ${article.title}`}>
+              <span>READ ARTICLE</span>
+              <span class="link-arrow">→</span>
             </a>
-          </h3>
-          <p>{article.description}</p>
+          </div>
         </article>
       ))}
     </div>
@@ -49,51 +68,160 @@ const articles = [
 <style>
   .writing {
     background: var(--color-surface);
+    border-top: 2px solid var(--color-text);
+    border-bottom: 2px solid var(--color-text);
   }
   
-  .writing-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  .writing h2 {
+    margin-bottom: var(--space-2xl);
+  }
+  
+  .writing-list {
+    display: flex;
+    flex-direction: column;
     gap: var(--space-lg);
   }
   
-  .blog-card {
-    padding-left: var(--space-md);
-    border-left: 2px solid var(--color-border);
-    transition: border-color 0.2s ease;
+  .article-item {
+    display: flex;
+    gap: var(--space-lg);
+    padding: var(--space-lg);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    transition: all var(--transition);
+    position: relative;
   }
   
-  .blog-card:hover {
-    border-left-color: var(--color-text);
+  .article-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 100%;
+    background: var(--color-primary);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform var(--transition);
   }
   
-  .blog-date {
+  .article-item:hover {
+    border-color: var(--color-text);
+    transform: translateX(4px);
+  }
+  
+  .article-item:hover::before {
+    transform: scaleY(1);
+  }
+  
+  .article-index {
+    font-family: var(--font-mono);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-text);
+    opacity: 0.1;
+    line-height: 1;
+    transition: all var(--transition);
+  }
+  
+  .article-item:hover .article-index {
+    opacity: 0.3;
+    color: var(--color-primary);
+  }
+  
+  .article-content {
+    flex: 1;
+  }
+  
+  .article-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-sm);
+    font-family: var(--font-mono);
     font-size: 0.75rem;
     color: var(--color-text-muted);
-    text-transform: uppercase;
     letter-spacing: 0.05em;
-    margin-bottom: var(--space-xs);
-    display: block;
   }
   
-  .blog-card h3 {
-    font-size: 1.125rem;
-    margin: var(--space-xs) 0 var(--space-sm) 0;
+  .article-separator {
+    opacity: 0.3;
   }
   
-  .blog-card a {
+  .article-title {
+    font-size: 1.25rem;
+    margin: 0 0 var(--space-sm) 0;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  
+  .article-title a {
     color: var(--color-text);
-    transition: opacity 0.2s ease;
+    position: relative;
   }
   
-  .blog-card a:hover {
-    opacity: 0.7;
+  .article-title a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-primary);
+    transition: width var(--transition);
   }
   
-  .blog-card p {
+  .article-item:hover .article-title a::after {
+    width: 100%;
+  }
+  
+  .article-description {
     color: var(--color-text-muted);
-    font-size: 0.875rem;
-    line-height: 1.6;
-    margin: 0;
+    line-height: 1.7;
+    margin-bottom: var(--space-md);
+  }
+  
+  .article-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-text);
+    letter-spacing: 0.1em;
+    padding: 6px 12px;
+    border: 1px solid var(--color-text);
+    transition: all var(--transition);
+  }
+  
+  .link-arrow {
+    transition: transform var(--transition);
+  }
+  
+  .article-link:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+  
+  .article-link:hover .link-arrow {
+    transform: translateX(4px);
+  }
+  
+  @media (max-width: 768px) {
+    .article-item {
+      flex-direction: column;
+      padding: var(--space-md);
+      gap: var(--space-sm);
+    }
+    
+    .article-index {
+      font-size: 1.5rem;
+    }
+    
+    .article-title {
+      font-size: 1rem;
+    }
   }
 </style>
