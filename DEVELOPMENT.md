@@ -8,16 +8,18 @@ This document contains technical information for developing and deploying the po
 moemahhouk/
 ├── src/
 │   ├── components/
+│   │   ├── Background.astro   # Work history
 │   │   ├── Contact.astro      # Contact information section
-│   │   ├── Expertise.astro    # Core expertise grid
-│   │   ├── Hero.astro         # Hero/landing section
-│   │   ├── Projects.astro     # Featured projects showcase
-│   │   ├── TechStack.astro    # Technology stack badges
-│   │   └── Writing.astro      # Blog/articles section
+│   │   ├── Hero.astro         # Intro and attestation report block
+│   │   ├── Papers.astro       # Academic papers
+│   │   ├── Projects.astro     # Selected work and current explorations
+│   │   └── Writing.astro      # Forum articles
+│   ├── data.ts                # Role, work, articles, papers, links
 │   ├── layouts/
 │   │   └── Layout.astro       # Base layout with navigation
 │   └── pages/
 │       └── index.astro        # Main page
+├── public/                    # Favicon, fonts, link preview image
 ├── dist/                      # Built static files
 ├── package.json              # Project dependencies
 └── astro.config.mjs          # Astro configuration
@@ -33,7 +35,7 @@ moemahhouk/
 ## 🛠️ Development Setup
 
 ### Prerequisites
-- Node.js 18.17.1 or higher
+- Node.js 18.20.8, 20.3+ or 22+
 - npm
 
 ### Install dependencies
@@ -97,13 +99,8 @@ The `dist/` folder contains static files that can be deployed to any hosting ser
 
 ### Updating Content
 
-All content is component-based:
-- **Personal Info**: Edit `src/components/Hero.astro`
-- **Skills**: Update `src/components/Expertise.astro`
-- **Projects**: Modify `src/components/Projects.astro`
-- **Articles**: Edit `src/components/Writing.astro`
-- **Technologies**: Update `src/components/TechStack.astro`
-- **Contact**: Modify `src/components/Contact.astro`
+- **Role, work, articles, papers, background, links**: edit `src/data.ts`. The counts in the hero update by themselves.
+- **Intro and contact text**: edit `src/components/Hero.astro` and `src/components/Contact.astro`.
 
 ### Styling
 
@@ -111,21 +108,17 @@ Global styles are in `src/layouts/Layout.astro`. The design uses CSS custom prop
 
 ```css
 :root {
-  --color-bg: #ffffff;
+  --color-bg: #fafaf8;
   --color-text: #1a1a1a;
-  --color-primary: #0066cc;
-  --color-border: #e0e0e0;
-  --max-width: 1200px;
+  --color-primary: #0058dd;
+  --color-border: #dddddd;
+  --max-width: 760px;
 }
 ```
 
 ### Dark Mode
 
-Dark mode is automatically applied based on system preferences using `@media (prefers-color-scheme: dark)`.
-
-## 📝 GitHub Profile README
-
-The `README.md` file in this repository serves as your GitHub profile README when the repository is named `MoeMahhouk/MoeMahhouk`. It will be displayed on your GitHub profile page.
+Dark mode follows the system preference until the visitor uses the toggle. The choice is kept in `localStorage`.
 
 ## 🚀 GitHub Actions Workflow
 

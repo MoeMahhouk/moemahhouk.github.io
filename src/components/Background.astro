@@ -1,0 +1,18 @@
+---
+import { background } from '../data';
+---
+
+<section id="background">
+  <h2>Background</h2>
+  <ul class="rows">
+    {background.map((item) => (
+      <li>
+        <span class="meta">{item.date}</span>
+        <div>
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>

@@ -4,17 +4,29 @@ export interface Props {
 }
 
 const { title } = Astro.props;
+const description = 'Moe Mahhouk leads confidential computing R&D at Flashbots, building and researching systems on Intel SGX and TDX.';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL('/og.png', Astro.site);
 ---
 
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content="Moe Mahhouk - Staff Software Engineer specializing in Trusted Execution Environments and confidential computing" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content="Moe Mahhouk, trusted execution environments from research to production" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="generator" content={Astro.generator} />
     <script is:inline>
       (function() {
         const saved = localStorage.getItem('theme');
@@ -25,169 +37,78 @@ const { title } = Astro.props;
     </script>
   </head>
   <body>
-    <div class="grid-background"></div>
     <nav class="nav" aria-label="Main navigation">
-      <div class="container">
-        <a href="/" class="nav-logo" aria-label="M.MAHHOUK - Home">
-          <span class="logo-bracket">[</span>
-          <span>M.MAHHOUK</span>
-          <span class="logo-bracket">]</span>
-        </a>
-        <ul class="nav-links" id="nav-links">
-          <li><a href="#expertise" data-text="EXPERTISE">EXPERTISE</a></li>
-          <li><a href="#projects" data-text="PROJECTS">PROJECTS</a></li>
-          <li><a href="#writing" data-text="WRITING">WRITING</a></li>
-          <li><a href="#stack" data-text="STACK">STACK</a></li>
-          <li><a href="#contact" class="nav-cta" data-text="CONTACT">CONTACT</a></li>
-          <li class="nav-theme-item">
-            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
-              <span class="theme-icon">&#9788;</span>
-            </button>
-          </li>
-        </ul>
-        <div class="nav-mobile-actions">
-          <button class="theme-toggle theme-toggle-mobile" id="theme-toggle-mobile" aria-label="Toggle dark mode">
-            <span class="theme-icon">&#9788;</span>
-          </button>
-          <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-          </button>
-        </div>
-      </div>
+      <a href="#work">Work</a>
+      <a href="#writing">Writing</a>
+      <a href="#papers">Papers</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">◐</button>
     </nav>
     <main>
       <slot />
     </main>
-    <footer class="footer">
-      <div class="container">
-        <div class="footer-content">
-          <p>&copy; 2026 MOE MAHHOUK // SECURE SYSTEMS ARCHITECT</p>
-          <nav class="footer-nav" aria-label="Footer navigation">
-            <a href="#expertise">EXPERTISE</a>
-            <a href="#projects">PROJECTS</a>
-            <a href="#writing">WRITING</a>
-            <a href="#contact">CONTACT</a>
-          </nav>
-        </div>
-      </div>
-    </footer>
-    <button class="scroll-top" id="scroll-top" aria-label="Scroll to top">&uarr;</button>
+    <footer>&copy; {new Date().getFullYear()} Moe Mahhouk</footer>
     <script is:inline>
-      // Hamburger menu toggle
-      (function() {
-        const hamburger = document.getElementById('hamburger');
-        const navLinks = document.getElementById('nav-links');
-        hamburger.addEventListener('click', function() {
-          const expanded = this.getAttribute('aria-expanded') === 'true';
-          this.setAttribute('aria-expanded', String(!expanded));
-          navLinks.classList.toggle('nav-open');
-          this.classList.toggle('hamburger-active');
-        });
-        // Close menu when a nav link is clicked
-        navLinks.querySelectorAll('a').forEach(function(link) {
-          link.addEventListener('click', function() {
-            navLinks.classList.remove('nav-open');
-            hamburger.classList.remove('hamburger-active');
-            hamburger.setAttribute('aria-expanded', 'false');
-          });
-        });
-      })();
-
-      // Dark mode toggle
-      (function() {
-        var toggles = [document.getElementById('theme-toggle'), document.getElementById('theme-toggle-mobile')];
-        function updateIcons() {
-          var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-          toggles.forEach(function(t) {
-            if (t) t.querySelector('.theme-icon').innerHTML = isDark ? '&#9790;' : '&#9788;';
-          });
-        }
-        updateIcons();
-        function handleToggle() {
-          var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-          if (isDark) {
-            document.documentElement.removeAttribute('data-theme');
-            localStorage.setItem('theme', 'light');
-          } else {
-            document.documentElement.setAttribute('data-theme', 'dark');
-            localStorage.setItem('theme', 'dark');
-          }
-          updateIcons();
-        }
-        toggles.forEach(function(t) {
-          if (t) t.addEventListener('click', handleToggle);
-        });
-      })();
-
-      // Scroll-to-top button
-      (function() {
-        const btn = document.getElementById('scroll-top');
-        window.addEventListener('scroll', function() {
-          btn.classList.toggle('scroll-top-visible', window.scrollY > window.innerHeight);
-        });
-        btn.addEventListener('click', function() {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      })();
+      document.getElementById('theme-toggle').addEventListener('click', function() {
+        const dark = document.documentElement.toggleAttribute('data-theme');
+        if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', dark ? 'dark' : 'light');
+      });
     </script>
   </body>
 </html>
 
 <style is:global>
-  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap');
+  @font-face {
+    font-family: 'Inter';
+    src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Space Mono';
+    src: url('/fonts/space-mono-latin-400-normal.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Space Mono';
+    src: url('/fonts/space-mono-latin-700-normal.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+  }
 
   :root {
-    /* Retro color palette - light with accent colors */
+    color-scheme: light;
     --color-bg: #fafaf8;
     --color-surface: #ffffff;
     --color-text: #1a1a1a;
     --color-text-muted: #666666;
-    --color-text-light: #999999;
-
-    /* Retro accent colors */
-    --color-primary: #0066ff;
-    --color-secondary: #00cc88;
-    --color-accent: #ff6600;
-    --color-warning: #ffcc00;
-
-    /* UI colors */
+    --color-primary: #0058dd;
     --color-border: #dddddd;
-    --color-border-dark: #999999;
-    --color-grid: #e8e8e8;
 
-    /* Nav backdrop */
-    --nav-backdrop: rgba(250, 250, 248, 0.95);
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-mono: 'Space Mono', monospace;
 
-    /* Typography */
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono: 'Space Mono', 'Courier New', monospace;
-
-    /* Spacing */
     --space-xs: 0.5rem;
     --space-sm: 1rem;
     --space-md: 1.5rem;
-    --space-lg: 2rem;
-    --space-xl: 3rem;
-    --space-2xl: 4rem;
-    --space-3xl: 6rem;
+    --space-lg: 3rem;
+    --space-xl: 5rem;
 
-    /* Layout */
-    --max-width: 1200px;
-    --transition: 200ms ease;
+    --max-width: 760px;
   }
 
-  [data-theme="dark"] {
-    --color-bg: #1a1a1a;
-    --color-surface: #2a2a2a;
+  [data-theme='dark'] {
+    color-scheme: dark;
+    --color-bg: #161616;
+    --color-surface: #1e1e1e;
     --color-text: #e8e8e8;
-    --color-text-muted: #aaaaaa;
-    --color-text-light: #777777;
-    --color-border: #444444;
-    --color-border-dark: #666666;
-    --color-grid: #2a2a2a;
-    --nav-backdrop: rgba(26, 26, 26, 0.95);
+    --color-text-muted: #a3a3a3;
+    --color-primary: #7fb0ff;
+    --color-border: #3a3a3a;
   }
 
   * {
@@ -197,439 +118,148 @@ const { title } = Astro.props;
   }
 
   html {
-    font-size: 16px;
     scroll-behavior: smooth;
   }
 
   body {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--space-md);
     font-family: var(--font-sans);
     background: var(--color-bg);
     color: var(--color-text);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    position: relative;
-    overflow-x: hidden;
   }
 
-  /* Animated dot grid background */
-  .grid-background {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    opacity: 0.6;
+  /* Static dot grid that fades out below the hero */
+  body::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 36rem;
     z-index: -1;
-  }
-
-  .grid-background::before {
-    content: '';
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background-image:
-      linear-gradient(var(--color-grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
-    background-size: 20px 20px;
-    animation: gridMove 10s linear infinite;
-  }
-
-  .grid-background::after {
-    content: '';
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background-image: radial-gradient(circle, var(--color-border) 1px, transparent 1px);
-    background-size: 20px 20px;
-    background-position: 10px 10px;
-    animation: gridMove 15s linear infinite reverse;
-    opacity: 0.5;
-  }
-
-  @keyframes gridMove {
-    0% {
-      transform: translate(0, 0);
-    }
-    100% {
-      transform: translate(20px, 20px);
-    }
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-weight: 600;
-    line-height: 1.2;
-    margin-bottom: var(--space-md);
-    letter-spacing: -0.02em;
-  }
-
-  h1 {
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 700;
-    font-family: var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-  }
-
-  h2 {
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    margin-top: var(--space-2xl);
-    margin-bottom: var(--space-lg);
-    font-family: var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-  }
-
-  h3 {
-    font-size: 1.25rem;
-    margin-top: var(--space-xl);
-  }
-
-  p {
-    margin-bottom: var(--space-md);
+    background: radial-gradient(var(--color-border) 1px, transparent 1px) center top / 24px 24px;
+    mask-image: linear-gradient(#000, transparent);
   }
 
   a {
-    color: var(--color-primary);
-    text-decoration: none;
-    transition: all var(--transition);
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--color-border);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
   }
 
   a:hover {
-    color: var(--color-secondary);
+    color: var(--color-primary);
+    text-decoration-color: currentColor;
   }
 
-  .container {
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding: 0 var(--space-lg);
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
   }
 
-  /* Navigation */
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-bg);
+  }
+
   .nav {
-    position: sticky;
-    top: 0;
-    border-bottom: 2px solid var(--color-text);
-    z-index: 100;
-    backdrop-filter: blur(10px);
-    background: var(--nav-backdrop);
-  }
-
-  .nav .container {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding-top: var(--space-md);
-    padding-bottom: var(--space-md);
-  }
-
-  .nav-logo {
+    gap: var(--space-md);
+    padding: var(--space-md) 0;
     font-family: var(--font-mono);
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--color-text);
-    letter-spacing: 0.05em;
-    display: flex;
-    align-items: center;
+    font-size: 0.875rem;
   }
 
-  .logo-bracket {
-    color: var(--color-primary);
-    font-weight: 400;
+  .nav a {
+    text-decoration: none;
   }
 
-  .nav-logo:hover {
-    color: var(--color-text);
-  }
-
-  .nav-logo:hover .logo-bracket {
-    color: var(--color-secondary);
-  }
-
-  .nav-mobile-actions {
-    display: none;
-    align-items: center;
-    gap: var(--space-xs);
-  }
-
-  .nav-theme-item {
-    list-style: none;
-  }
-
-  .nav-links {
-    display: flex;
-    list-style: none;
-    gap: var(--space-lg);
-    align-items: center;
-  }
-
-  .nav-links a {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: var(--color-text);
-    letter-spacing: 0.1em;
-    position: relative;
-    transition: all var(--transition);
-  }
-
-  .nav-links a::before {
-    content: attr(data-text);
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 0;
-    overflow: hidden;
-    color: var(--color-primary);
-    transition: width var(--transition);
-  }
-
-  .nav-links a:hover::before {
-    width: 100%;
-  }
-
-  .nav-cta {
-    padding: 8px 16px;
-    border: 2px solid var(--color-text);
-    background: var(--color-text);
-    color: var(--color-bg) !important;
-  }
-
-  .nav-cta:hover {
-    background: transparent;
-    color: var(--color-text) !important;
-  }
-
-  .nav-cta::before {
-    color: var(--color-bg) !important;
-  }
-
-  /* Theme toggle */
   .theme-toggle {
+    margin-left: auto;
+    width: 2rem;
+    height: 2rem;
+    border: 0;
     background: none;
-    border: 2px solid var(--color-text);
-    color: var(--color-text);
-    font-size: 1.1rem;
-    width: 36px;
-    height: 36px;
+    color: inherit;
+    font-size: 1.25rem;
+    line-height: 1;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all var(--transition);
-    font-family: var(--font-mono);
   }
 
   .theme-toggle:hover {
-    background: var(--color-text);
-    color: var(--color-bg);
-  }
-
-  /* Hamburger menu */
-  .hamburger {
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    gap: 5px;
-    background: none;
-    border: 2px solid var(--color-text);
-    width: 36px;
-    height: 36px;
-    cursor: pointer;
-    padding: 6px;
-  }
-
-  .hamburger-line {
-    display: block;
-    width: 100%;
-    height: 2px;
-    background: var(--color-text);
-    transition: all var(--transition);
-  }
-
-  .hamburger-active .hamburger-line:nth-child(1) {
-    transform: rotate(45deg) translate(5px, 5px);
-  }
-
-  .hamburger-active .hamburger-line:nth-child(2) {
-    opacity: 0;
-  }
-
-  .hamburger-active .hamburger-line:nth-child(3) {
-    transform: rotate(-45deg) translate(5px, -5px);
-  }
-
-  /* Footer */
-  .footer {
-    padding: var(--space-lg) 0;
-    border-top: 2px solid var(--color-text);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    color: var(--color-text-muted);
-    margin-top: var(--space-3xl);
-  }
-
-  .footer-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--space-sm);
-  }
-
-  .footer-nav {
-    display: flex;
-    gap: var(--space-md);
-  }
-
-  .footer-nav a {
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-  }
-
-  .footer-nav a:hover {
     color: var(--color-primary);
   }
 
-  /* Scroll to top */
-  .scroll-top {
-    position: fixed;
-    bottom: var(--space-lg);
-    right: var(--space-lg);
-    width: 40px;
-    height: 40px;
-    background: var(--color-bg);
-    border: 2px solid var(--color-text);
-    color: var(--color-text);
-    font-family: var(--font-mono);
-    font-size: 1.25rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    pointer-events: none;
-    transition: all var(--transition);
-    z-index: 50;
-  }
-
-  .scroll-top:hover {
-    background: var(--color-text);
-    color: var(--color-bg);
-  }
-
-  .scroll-top-visible {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  /* Sections */
   section {
-    padding: var(--space-3xl) 0;
-    position: relative;
+    padding: var(--space-lg) 0;
+    border-top: 1px solid var(--color-border);
   }
 
-  /* Code-like selection */
-  ::selection {
-    background: var(--color-primary);
-    color: white;
+  h2 {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    margin-bottom: var(--space-md);
   }
 
-  /* Custom scrollbar */
-  ::-webkit-scrollbar {
-    width: 12px;
-    height: 12px;
+  h3 {
+    font-size: 1rem;
+    font-weight: 600;
   }
 
-  ::-webkit-scrollbar-track {
-    background: var(--color-bg);
-    border: 1px solid var(--color-border);
+  .meta {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.5rem;
+    color: var(--color-text-muted);
   }
 
-  ::-webkit-scrollbar-thumb {
-    background: var(--color-text);
-    border: 2px solid var(--color-bg);
+  .rows {
+    display: grid;
+    gap: var(--space-md);
+    list-style: none;
+    text-wrap: pretty;
   }
 
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-primary);
+  .rows li {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 0 var(--space-sm);
   }
 
-  /* Reduced motion */
+  .rows p {
+    color: var(--color-text-muted);
+  }
+
+  footer {
+    padding: var(--space-md) 0 var(--space-lg);
+    border-top: 1px solid var(--color-border);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
+    html {
+      scroll-behavior: auto;
     }
   }
 
-  /* Mobile */
-  @media (max-width: 768px) {
-    .nav-mobile-actions {
-      display: flex;
+  @media (max-width: 600px) {
+    body {
+      padding: 0 var(--space-sm);
     }
 
-    .nav-theme-item {
-      display: none;
+    .nav {
+      gap: 0.75rem;
     }
 
-    .hamburger {
-      display: flex;
-    }
-
-    .nav-links {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100vh;
-      background: var(--nav-backdrop);
-      backdrop-filter: blur(10px);
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: var(--space-xl);
-      z-index: 99;
-    }
-
-    .nav-links.nav-open {
-      display: flex;
-    }
-
-    .nav-links a {
-      font-size: 1.25rem;
-    }
-
-    .nav-cta {
-      font-size: 1.25rem;
-    }
-
-    .grid-background::before,
-    .grid-background::after {
-      background-size: 15px 15px;
-    }
-
-    .footer-content {
-      flex-direction: column;
-      text-align: center;
-    }
-
-    .footer-nav {
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-  }
-
-  /* Desktop: theme toggle in nav-links, hide mobile actions */
-  @media (min-width: 769px) {
-    .nav-mobile-actions {
-      display: none;
+    .rows li {
+      grid-template-columns: 1fr;
     }
   }
 </style>

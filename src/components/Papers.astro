@@ -1,0 +1,18 @@
+---
+import { papers } from '../data';
+---
+
+<section id="papers">
+  <h2>Papers</h2>
+  <ul class="rows">
+    {papers.map((item) => (
+      <li>
+        <time class="meta" datetime={item.date}>{item.date}</time>
+        <div>
+          <a href={item.url}>{item.title}</a>
+          <p>{item.venue}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
